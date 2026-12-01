@@ -55,7 +55,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c # v2.5.0
+      - uses: dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442 # v2.6.0
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
           branch-name-prefix: fix-uv-version
@@ -195,7 +195,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c # v2.5.0
+      - uses: dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442 # v2.6.0
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
           branch-name-prefix: fix-version-pyproject
@@ -243,7 +243,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c # v2.5.0
+      - uses: dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442 # v2.6.0
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
           branch-name-prefix: fix-version
@@ -286,7 +286,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c # v2.5.0
+      - uses: dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442 # v2.6.0
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
           branch-name-prefix: npm
