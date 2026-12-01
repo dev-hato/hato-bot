@@ -71,7 +71,7 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         - 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1'
-        - 'dev-hato/actions-update-gitleaks@d33ae3f5380b57036a94ecb1a40344d7cb3f20d6'
+        - 'dev-hato/actions-update-gitleaks@b60b6389da2fcc6ee592475c592fd62758c9ecfd'
         - 'flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd'
     '.github/workflows/update-actions-lock.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -132,6 +132,13 @@ dependencies:
         repo_id: 350720117
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
+    'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442':
+        ref: 'v2.6.0'
+        commit: 'sha1-b957ca856b3a29dd65b6cd3c932be45ad297f442'
+        owner_id: 68012105
+        repo_id: 350720117
+        uses:
+            - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
     'dev-hato/actions-format-json-yml@6b0c6a884f1d2653ae3502c32317e8a412845acc':
         ref: 'v0.0.112'
         commit: 'sha1-6b0c6a884f1d2653ae3502c32317e8a412845acc'
@@ -147,13 +154,13 @@ dependencies:
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
             - 'dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c'
-    'dev-hato/actions-update-gitleaks@d33ae3f5380b57036a94ecb1a40344d7cb3f20d6':
-        ref: 'v0.0.117'
-        commit: 'sha1-d33ae3f5380b57036a94ecb1a40344d7cb3f20d6'
+    'dev-hato/actions-update-gitleaks@b60b6389da2fcc6ee592475c592fd62758c9ecfd':
+        ref: 'v0.0.118'
+        commit: 'sha1-b60b6389da2fcc6ee592475c592fd62758c9ecfd'
         owner_id: 68012105
         repo_id: 512097687
         uses:
-            - 'dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c'
+            - 'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442'
     'dev-hato/actions-workflow-metrics@0e05ebe1f031840e40f354e7305ba28b6af63e1a':
         ref: 'v0.1.0'
         commit: 'sha1-0e05ebe1f031840e40f354e7305ba28b6af63e1a'

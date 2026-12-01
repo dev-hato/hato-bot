@@ -51,7 +51,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-update-gitleaks@d33ae3f5380b57036a94ecb1a40344d7cb3f20d6 # v0.0.117
+      - uses: dev-hato/actions-update-gitleaks@b60b6389da2fcc6ee592475c592fd62758c9ecfd # v0.0.118
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
 concurrency:
