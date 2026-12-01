@@ -38,7 +38,7 @@ dev = [
   "isort==9.0.2",
   "pre-commit==4.7.0",
   "importlib-metadata==10.2.0",
-  "tomlkit==0.15.2",
+  "tomlkit==0.15.3",
 ]
 
 [tool.uv]
