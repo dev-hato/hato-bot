@@ -24,7 +24,7 @@ workflows:
     '.github/workflows/format-json-yml.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
-        - 'dev-hato/actions-format-json-yml@6b0c6a884f1d2653ae3502c32317e8a412845acc'
+        - 'dev-hato/actions-format-json-yml@184ced0d946b992fe9cfff42cbb3eff0482c185d'
     '.github/workflows/ghalint.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
@@ -132,13 +132,20 @@ dependencies:
         repo_id: 350720117
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
-    'dev-hato/actions-format-json-yml@6b0c6a884f1d2653ae3502c32317e8a412845acc':
-        ref: 'v0.0.112'
-        commit: 'sha1-6b0c6a884f1d2653ae3502c32317e8a412845acc'
+    'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442':
+        ref: 'v2.6.0'
+        commit: 'sha1-b957ca856b3a29dd65b6cd3c932be45ad297f442'
+        owner_id: 68012105
+        repo_id: 350720117
+        uses:
+            - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
+    'dev-hato/actions-format-json-yml@184ced0d946b992fe9cfff42cbb3eff0482c185d':
+        ref: 'v0.0.113'
+        commit: 'sha1-184ced0d946b992fe9cfff42cbb3eff0482c185d'
         owner_id: 68012105
         repo_id: 515961063
         uses:
-            - 'dev-hato/actions-diff-pr-management@474e401b8a7df75f1c804a60aa987140c1e0548c'
+            - 'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442'
     'dev-hato/actions-update-dockle@96ef4defca3dd8e2ff22c9734bfb26e6094b22d2':
         ref: 'v0.0.152'
         commit: 'sha1-96ef4defca3dd8e2ff22c9734bfb26e6094b22d2'
