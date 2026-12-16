@@ -676,8 +676,8 @@ requires-dist = [
     { name = "puremagic", specifier = "==2.3.0" },
     { name = "python-dotenv", specifier = "==1.2.4" },
     { name = "requests", specifier = "==2.34.2" },
-    { name = "slack-bolt", specifier = "==1.31.0" },
-    { name = "slack-sdk", specifier = "==3.49.0" },
+    { name = "slack-bolt", specifier = "==1.31.1" },
+    { name = "slack-sdk", specifier = "==3.50.0" },
     { name = "sudden-death", git = "https://github.com/dev-hato/sudden-death?branch=master" },
     { name = "websockets", specifier = "==17.4" },
 ]
@@ -1661,23 +1661,23 @@ wheels = [
 
 [[package]]
 name = "slack-bolt"
-version = "1.31.0"
+version = "1.31.1"
 source = { registry = "https://pypi.flatt.tech/simple/" }
 dependencies = [
     { name = "slack-sdk" },
 ]
-sdist = { url = "https://pypi.flatt.tech/files/packages/36/1d/4a0b4b33445fc2d775be6129d9c14ccdedfc389c7e3b2eba2ea19a92330e/slack_bolt-1.31.0.tar.gz", hash = "sha256:96ed3ecaaf5b1ef7691374b2751740af0c78e8676e1999f0e3acd3b3fd90da19", size = 134824, upload-time = "2026-12-04T05:02:53.087Z" }
+sdist = { url = "https://pypi.flatt.tech/files/packages/65/ea/108087895b0cd3f9c330530aa2c24c4051cd0795db78ef4771aa37d2e0b7/slack_bolt-1.31.1.tar.gz", hash = "sha256:2949240d2bf17a6f4570d9d09146dc41244a0f895eb24d542ce21935d979fc47", size = 135003, upload-time = "2026-12-09T03:47:22.868Z" }
 wheels = [
-    { url = "https://pypi.flatt.tech/files/packages/e0/9e/360587a18a50e9d600044209a3d1c380ae39c0d0e45f0e12fb0983a1d762/slack_bolt-1.31.0-py2.py3-none-any.whl", hash = "sha256:9bfe1bd5891da51553e1cbadfb5737e85dec8d578566052949f8a120affc018a", size = 236156, upload-time = "2026-12-04T05:02:51.573Z" },
+    { url = "https://pypi.flatt.tech/files/packages/3c/5d/692ec3653423073df7a65c653f885aee6f1e12707a7e18feac4bd3f59d83/slack_bolt-1.31.1-py2.py3-none-any.whl", hash = "sha256:7baea96815c356a0b0d0d2515e1b9a47ef581af2d5405601700ac68ccc4b0a3e", size = 236311, upload-time = "2026-12-09T03:47:21.467Z" },
 ]
 
 [[package]]
 name = "slack-sdk"
-version = "3.49.0"
+version = "3.50.0"
 source = { registry = "https://pypi.flatt.tech/simple/" }
-sdist = { url = "https://pypi.flatt.tech/files/packages/d5/5e/10284ed3cf6a62cbae058c827be2ea20b88fb65e2d4b34adcdb4f364b19d/slack_sdk-3.49.0.tar.gz", hash = "sha256:e31fc8ad75faf7e6a06e6774d8f3c86b17e0f193cc3c5d0cca3ec7140555c05b", size = 283311, upload-time = "2026-12-04T00:50:05.886Z" }
+sdist = { url = "https://pypi.flatt.tech/files/packages/c7/f2/46c915487a4770b14083fda19406278cc953bf76d54d79f42fcf87b78f6b/slack_sdk-3.50.0.tar.gz", hash = "sha256:249ab3c206d86a78d0e26e40a292852a5088aaf9b74d6b090556366f406bc6e7", size = 287615, upload-time = "2026-12-09T03:30:56.293Z" }
 wheels = [
-    { url = "https://pypi.flatt.tech/files/packages/52/10/d7cbf54180d1c0f56f3a9bdb342a17908e6c8d70342ff394b8b8dbc761bd/slack_sdk-3.49.0-py3-none-any.whl", hash = "sha256:1f3f8fc94c1206779c7b7639c5c7f5396dc09d1b004c090870e654f4bfc7fff8", size = 342574, upload-time = "2026-12-04T00:50:04.014Z" },
+    { url = "https://pypi.flatt.tech/files/packages/a6/b4/e30819df2cce0cf0f8d51a405e522005e523171bf85f1c117a3b058c7df2/slack_sdk-3.50.0-py3-none-any.whl", hash = "sha256:03c3e11729f323599e488b079d0e43c2791a38f30b6b4f40ecc77a63bc1a622b", size = 346669, upload-time = "2026-12-09T03:30:54.52Z" },
 ]
 
 [[package]]
