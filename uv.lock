@@ -1739,7 +1739,7 @@ wheels = [
 [[package]]
 name = "sudden-death"
 version = "0.0.1"
-source = { git = "https://github.com/dev-hato/sudden-death?branch=master#01380e2a35745baa9fdec010fde4c3a65f48c03b" }
+source = { git = "https://github.com/dev-hato/sudden-death?branch=master#3c18d64279f11e78824a6090ca92d78b606cbdad" }
 dependencies = [
     { name = "click" },
     { name = "pyperclip" },
