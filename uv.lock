@@ -708,7 +708,7 @@ dev = [
     { name = "pre-commit", specifier = "==4.7.0" },
     { name = "pylint", specifier = "==4.2.0" },
     { name = "responses", specifier = "==0.26.3" },
-    { name = "sqlfluff", specifier = "==4.6.0" },
+    { name = "sqlfluff", specifier = "==4.6.1" },
     { name = "tomlkit", specifier = "==0.15.3" },
 ]
 
@@ -1716,7 +1716,7 @@ wheels = [
 
 [[package]]
 name = "sqlfluff"
-version = "4.6.0"
+version = "4.6.1"
 source = { registry = "https://pypi.flatt.tech/simple/" }
 dependencies = [
     { name = "chardet" },
@@ -1731,9 +1731,9 @@ dependencies = [
     { name = "tblib" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://pypi.flatt.tech/files/packages/77/b7/b25e6d46d0d5df83f0d0a456d8df59cc299ece4c4a1aa6d9633037fc3e71/sqlfluff-4.6.0.tar.gz", hash = "sha256:a5531db24eed69908a1137e292bebad746c9cd63815c93ce7d90bfd293caa569", size = 1262190, upload-time = "2026-12-03T18:23:13.246Z" }
+sdist = { url = "https://pypi.flatt.tech/files/packages/b1/66/9745656de9d2dbdd6aec3e8838510f2095d4c9a4280f211dd5f6c5da1206/sqlfluff-4.6.1.tar.gz", hash = "sha256:ef6a3021487ccb0827278bc97fb32afe953a2e275e3ad23ff42cdd0648aa798e", size = 1288484, upload-time = "2026-12-17T00:39:52.767Z" }
 wheels = [
-    { url = "https://pypi.flatt.tech/files/packages/52/da/39bddb27df91823e00c5815fb9bdda1f2f37f4f3d8c641f89284cbd9258f/sqlfluff-4.6.0-py3-none-any.whl", hash = "sha256:90bec487c9ec18f63e48d9a93e8b24cd05a745a53871f5b1d1a319f2f9155e1c", size = 1221343, upload-time = "2026-12-03T18:23:11.912Z" },
+    { url = "https://pypi.flatt.tech/files/packages/cd/df/f1afc74df86f62f03435daf99104a94dd54b46f230572c2e398dba5dff2e/sqlfluff-4.6.1-py3-none-any.whl", hash = "sha256:d2468aae545fcc34f4371aae54909effa138be2102d6252be6fe5887f9a28b96", size = 1244369, upload-time = "2026-12-17T00:39:51.144Z" },
 ]
 
 [[package]]
