@@ -1,29 +1,9 @@
-# Slack API Tokenを取得する
+# Slackの認証情報を設定する
 
-1. [Slack API: Applications | Slack](https://api.slack.com/apps)を開きます。
+1. [Slackのアプリ管理画面](https://api.slack.com/apps)でアプリを作成し、ボットを使うワークスペースを選びます。
+2. 「OAuth & Permissions」の「Bot Token Scopes」で、メンション受信に`app_mentions:read`、投稿に`chat:write`を追加します。画像送信に`files:write`、ユーザー情報の取得に`users:read`を追加します。
+3. アプリをワークスペースにインストールし、Bot User OAuth Tokenを`.env`の`SLACK_API_TOKEN`に設定します。
+4. 「Basic Information」のSigning Secretを`SLACK_SIGNING_SECRET`に設定します。
 
-1. `Create New App`をクリックします。
-
-1. `App Name`に`hato`と入力し、 `Development Slack Workspace`
-   にBotを動かすSlack Workspaceを選択します。
-
-   その後`Create App`をクリックします。
-
-1. 左側にある`OAuth & Permissions`をクリックします。
-
-1. `Bot Token Scopes`で次の権限を付与します。
-   - app_mentions:read
-   - chat:write
-   - files:write
-   - users:read
-
-1. `User Token Scopes`で次の権限を付与します。
-   - chat:write
-
-1. ページ上部にある`Install App to Workspace`をクリックします。
-
-1. `Bot User OAuth Access Token`の値をメモします。
-
-1. 左側にある`Basic Information`をクリックし、遷移後のページにある
-   `Signing Secret`の値をメモします。(マスクされているので`show`
-   を押して生の値を確認します)
+[起動手順](../README.md)に戻り、ボットを起動します。
+Slackからのメンションを受信する場合は[イベントの受信先](02_Setting_to_Event_URL.md)を登録します。
