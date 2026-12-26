@@ -13,9 +13,9 @@
     ".codespellrc",
     "eslint.config.mjs",
     "renovate.json",
-    "aqua.yaml",
-    "aqua-checksums.json",
+    "go.mod",
+    "go.sum",
     ".github/dependabot.yml"
   ],
-  "excludeWorkflows": ["*hato-bot.yml", "verify-lockfile.yml"]
+  "excludeWorkflows": ["*hato-bot.yml"]
 }

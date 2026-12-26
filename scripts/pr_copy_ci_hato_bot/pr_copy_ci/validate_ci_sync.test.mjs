@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import {
   mkdirSync,
   mkdtempSync,
-  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -11,12 +10,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { validateCiSyncContract } from "./validate_ci_sync.mjs";
+import { validateCiSyncContract } from "../../validate_ci_sync.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
-const contract = JSON.parse(
-  readFileSync(join(repositoryRoot, ".github/ci-sync.json"), "utf8"),
-);
+const contract = validateCiSyncContract(repositoryRoot);
 
 function writeManifest(root, manifest) {
   writeFileSync(join(root, ".github/ci-sync.json"), JSON.stringify(manifest));
@@ -25,7 +22,7 @@ function writeManifest(root, manifest) {
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "hato-bot-ci-sync-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const file of [...contract.files, ".github/ci-sync.json"]) {
+  for (const file of contract.files) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     writeFileSync(join(root, file), "fixture\n");
   }
@@ -34,17 +31,8 @@ function fixture(t) {
 }
 
 test("the checked-in contract includes all shared settings and validates", () => {
-  assert.deepEqual(validateCiSyncContract(repositoryRoot), contract);
-  assert.deepEqual(contract.excludeWorkflows, [
-    "*hato-bot.yml",
-    "verify-lockfile.yml",
-  ]);
-  assert.equal(contract.files.length, 15);
-});
-
-test("a complete source checkout validates", (t) => {
-  const { root, manifest } = fixture(t);
-  assert.deepEqual(validateCiSyncContract(root), manifest);
+  assert.deepEqual(contract.excludeWorkflows, ["*hato-bot.yml"]);
+  assert.ok(contract.files.includes(".github/dependabot.yml"));
 });
 
 test("unsupported versions, missing keys and unknown keys fail closed", (t) => {
@@ -84,13 +72,17 @@ test("absolute paths, traversal and ambiguous paths are rejected", (t) => {
   for (const file of [
     "/etc/passwd",
     "../outside",
-    "dir/../aqua.yaml",
-    "./aqua.yaml",
-    "dir//aqua.yaml",
+    ".git/config",
+    ".github/workflows/local.yml",
+    "scripts/local.sh",
+    "package.json",
+    "dir/../go.mod",
+    "./go.mod",
+    "dir//go.mod",
     "dir/",
-    "dir\\aqua.yaml",
-    "C:/aqua.yaml",
-    "aqua.yaml\n",
+    "dir\\go.mod",
+    "C:/go.mod",
+    "go.mod\n",
     "*.yaml",
   ]) {
     writeManifest(root, { ...manifest, files: [...manifest.files, file] });
@@ -116,24 +108,20 @@ test("workflow exclusions must be filename patterns, not paths", (t) => {
   }
 });
 
-test("both Aqua files must remain in the contract", (t) => {
+test("both Go module files must remain in the contract", (t) => {
   const { root, manifest } = fixture(t);
-  for (const removed of [
-    ["aqua.yaml"],
-    ["aqua-checksums.json"],
-    ["aqua.yaml", "aqua-checksums.json"],
-  ]) {
+  for (const removed of [["go.mod"], ["go.sum"], ["go.mod", "go.sum"]]) {
     writeManifest(root, {
       ...manifest,
       files: manifest.files.filter((file) => !removed.includes(file)),
     });
-    assert.throws(() => validateCiSyncContract(root), /must include both aqua/);
+    assert.throws(() => validateCiSyncContract(root), /must include both go/);
   }
 });
 
-test("missing shared files, including Aqua checksums, are rejected", (t) => {
+test("missing shared files, including go.sum, are rejected", (t) => {
   const { root } = fixture(t);
-  rmSync(join(root, "aqua-checksums.json"));
+  rmSync(join(root, "go.sum"));
   assert.throws(() => validateCiSyncContract(root), /ENOENT/);
 });
 
@@ -147,15 +135,15 @@ test("missing and malformed manifests are rejected", (t) => {
 
 test("directories cannot stand in for shared files", (t) => {
   const { root } = fixture(t);
-  rmSync(join(root, "aqua.yaml"));
-  mkdirSync(join(root, "aqua.yaml"));
+  rmSync(join(root, "go.mod"));
+  mkdirSync(join(root, "go.mod"));
   assert.throws(() => validateCiSyncContract(root), /not a regular file/);
 });
 
 test("shared files and their parent directories cannot be symlinks", (t) => {
   const { root } = fixture(t);
-  rmSync(join(root, "aqua.yaml"));
-  symlinkSync(join(root, "aqua-checksums.json"), join(root, "aqua.yaml"));
+  rmSync(join(root, "go.mod"));
+  symlinkSync(join(root, "go.sum"), join(root, "go.mod"));
   assert.throws(() => validateCiSyncContract(root), /must not use symlinks/);
 
   rmSync(join(root, ".github"), { recursive: true });

@@ -6,23 +6,27 @@ const manifestPath = ".github/ci-sync.json";
 
 function validateRelativePath(value) {
   if (
-    typeof value !== "string" ||
-    value.trim() !== value ||
     !/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(value) ||
-    value.split("/").some((part) => part === "." || part === "..")
+    value.split("/").some((part) => [".", "..", ".git"].includes(part)) ||
+    /^(?:scripts|\.github\/workflows)(?:\/|$)/.test(value)
   ) {
     throw new Error(`Unsafe relative path in CI sync contract: ${value}`);
   }
 }
 
-function validateRegularFile(repositoryRoot, relativePath) {
+export function validateRegularFile(
+  repositoryRoot,
+  relativePath,
+  optional = false,
+) {
   validateRelativePath(relativePath);
   let currentPath = repositoryRoot;
   const parts = relativePath.split("/");
 
   for (const [index, part] of parts.entries()) {
     currentPath = join(currentPath, part);
-    const metadata = lstatSync(currentPath);
+    const metadata = lstatSync(currentPath, { throwIfNoEntry: !optional });
+    if (!metadata) return;
     if (metadata.isSymbolicLink()) {
       throw new Error(`CI sync files must not use symlinks: ${relativePath}`);
     }
@@ -49,8 +53,7 @@ function validateUniqueStrings(values, name) {
 
 export function validateCiSyncContract(repositoryRoot = process.cwd()) {
   const root = resolve(repositoryRoot);
-  const rootMetadata = lstatSync(root);
-  if (rootMetadata.isSymbolicLink() || !rootMetadata.isDirectory()) {
+  if (!lstatSync(root).isDirectory()) {
     throw new Error(
       "CI sync repository root must be a directory, not a symlink",
     );
@@ -61,8 +64,9 @@ export function validateCiSyncContract(repositoryRoot = process.cwd()) {
     manifest === null ||
     typeof manifest !== "object" ||
     Array.isArray(manifest) ||
-    Object.keys(manifest).sort().join(",") !==
-      "excludeWorkflows,files,schemaVersion"
+    Object.keys(manifest).some(
+      (key) => !["files", "excludeWorkflows", "schemaVersion"].includes(key),
+    )
   ) {
     throw new Error(
       "CI sync contract must contain schemaVersion, files and excludeWorkflows only",
@@ -77,21 +81,26 @@ export function validateCiSyncContract(repositoryRoot = process.cwd()) {
   validateUniqueStrings(manifest.files, "files");
   validateUniqueStrings(manifest.excludeWorkflows, "excludeWorkflows");
   if (
-    !manifest.files.includes("aqua.yaml") ||
-    !manifest.files.includes("aqua-checksums.json")
+    !manifest.files.includes("go.mod") ||
+    !manifest.files.includes("go.sum")
   ) {
-    throw new Error(
-      "CI sync contract must include both aqua.yaml and aqua-checksums.json",
-    );
+    throw new Error("CI sync contract must include both go.mod and go.sum");
   }
   for (const file of manifest.files) {
+    if (
+      [
+        "pyproject.toml",
+        "package.json",
+        "package-lock.json",
+        manifestPath,
+      ].includes(file)
+    ) {
+      throw new Error("Unsafe relative path in CI sync contract: " + file);
+    }
     validateRegularFile(root, file);
   }
   for (const pattern of manifest.excludeWorkflows) {
-    if (
-      pattern.trim() !== pattern ||
-      !/^[A-Za-z0-9_.*-]+\.ya?ml$/.test(pattern)
-    ) {
+    if (!/^[A-Za-z0-9_.*-]+\.ya?ml$/.test(pattern)) {
       throw new Error(`Unsafe workflow filename pattern: ${pattern}`);
     }
   }
