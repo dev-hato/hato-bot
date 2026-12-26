@@ -1,16 +1,9 @@
-# Yahoo API Tokenを取得する
+# Yahoo! JAPANのClient IDを取得する
 
-1. Yahoo! JAPAN IDを取得します。
+[位置情報の検索](../library/geo.py)では、地名や住所から座標を調べるときと郵便番号を検索するときにClient IDを使います。
 
-1. [新しいアプリケーションを開発](https://e.developer.yahoo.co.jp/register)
-   で情報を入力します。
-   - アプリケーションの種類は`クライアントサイド`を選択します。
-   - アプリケーション名は好きな名前を入力します。(例： `hato-bot` )
+1. Yahoo! JAPAN IDでログインし、[アプリケーション登録画面](https://e.developer.yahoo.co.jp/register)を開きます。
+2. [ご利用ガイド](https://developer.yahoo.co.jp/start/)に沿ってアプリケーションを登録します。
+3. 発行されたClient IDを`.env`の`YAHOO_API_TOKEN`に設定します。
 
-1. ガイドラインに同意して`確認`ボタンをクリックします。
-
-1. 発行されたClientIDをメモします。
-
-詳細は
-[ご利用ガイド - Yahoo!デベロッパーネットワーク](https://developer.yahoo.co.jp/start/)
-を参照してください。
+[起動手順に戻る](../README.md)

@@ -1,179 +1,114 @@
-# 鳩bot - 愛嬌のあるBot
+# 鳩bot
 
-![badge](https://github.com/dev-hato/hato-bot/workflows/pr-test/badge.svg)
+![pr-test](https://github.com/dev-hato/hato-bot/workflows/pr-test/badge.svg)
 
-鳩botでは主に次のことができます。
+Slack、Discord、Misskeyで使えるボットです。
+ボットにメンションを付けて`amesh 東京`と送ると雨雲の画像が、`eq`と送ると最新の地震情報が届きます。
+`help`でコマンド一覧を確認できます。
 
-- 雨雲情報 ... `amesh [text]`で指定した地名・住所[text]の雨雲情報を画像で表示します。
-- 最新の地震情報 ... `eq`で最新の地震情報を3件表示します。
-- パワーワードの登録、表示 ... `text`で登録したパワーワードを表示します。
-- 突然の死吹き出しで整形 ... `>< [text]`で文字列[text]を「突然の死」吹き出しで整形します。
+![鳩botへのメンションと応答例](doc/img/hato-bot-run-1.png)
 
-![hato](./doc/img/hato-bot-run-1.png)
+## 初期設定
 
-## 鳩botを動かす
-
-鳩botは自分のPC上で動かすことができます。
-
-### 必要なもの
-
-鳩botを使うには以下が必要です。
-
-- Dockerが動作するPC
-- Slack API Token ([Slack API Tokenの取得手順](./doc/01_Get_Slack_API_Token.md)) (Slackで動かす場合のみ)
-- Discord Bot Token ([Discord Bot Tokenの取得手順](./doc/03_Get_Discord_Bot_Token.md)) (Discordで動かす場合のみ)
-- Misskeyアクセストークン ([Misskeyアクセストークンの取得手順](./doc/04_Get_Misskey_Access_Token.md)) (Misskeyで動かす場合のみ)
-- Yahoo API Token ([Yahoo API Tokenの取得手順](./doc/05_Get_Yahoo_API_Token.md))
-- OpenAI API Key ([OpenAI API Keyの取得手順](./doc/06_Get_OpenAI_API_Token.md))
-
-### fly.io上で動かす
-
-1. 事前にSlack API TokenとYahoo API Tokenを取得します。
-2. [Launch a demo app · Fly Docs](https://fly.io/docs/getting-started/launch-demo/#1-install-flyctl)に記載されている手順で`fly`コマンドをインストールします。
-3. [Launch a demo app · Fly Docs](https://fly.io/docs/getting-started/launch-demo/#2-sign-up-or-sign-in)に記載されている手順でfly.ioへの登録・ログインを行います。
-4. [Dashboard · Fly](https://fly.io/dashboard/)内の`Billing`からクレジットカードを登録します (無料枠で使用する場合も必須)。
-5. [`yq`コマンドのGitHub](https://github.com/mikefarah/yq/?tab=readme-ov-file#install)に記載されている手順で`yq`コマンドをインストールします。
-6. このリポジトリをcloneします。
-
-   安定版を使う場合は`-b master`を指定します。最新の開発版を使う場合は指定不要です。
-
-   ```sh
-   git clone -b master https://github.com/dev-hato/hato-bot.git
-   cd hato-bot
-   ```
-
-7. `.env`ファイルを作成しSlack API Token、PostgreSQLの認証情報、Yahoo API Tokenなどを記述します。
-
-   `.env.example`をコピーして使うとよいでしょう。
-
-   MODEに`discord`を指定すると、DiscordのBotとして動作します。
-
-   MODEに`misskey`を指定すると、自分のいるサーバーからのメンションに限って反応するMisskeyのBotとして動作します。
-
-8. `fly.toml`ファイルを作成します。
-
-   `fly.template.toml`をコピーし、TODOコメントに従って編集すると良いでしょう。
-
-9. 次のコマンドを実行してfly.ioへのデプロイを行います。
-   ```sh
-   ./flyio_deploy.sh
-   ```
-
-### 自分のPC上で動かす
-
-自分のPCで動かすこともできます。
-
-1. 事前にSlack API TokenとYahoo API Tokenを取得します。
-2. hadolintをインストールします。
-
-3. このリポジトリをcloneします。
-
-   安定版を使う場合は`-b master`を指定します。最新の開発版を使う場合は指定不要です。
-
-   ```sh
-   git clone -b master https://github.com/dev-hato/hato-bot.git
-   cd hato-bot
-   ```
-
-   または[Release](https://github.com/dev-hato/hato-bot/releases/latest)から最新の安定版をダウンロードして解凍します。
-
-4. 必要に応じてパッケージをインストールします。
-
-   ```sh
-   uv python install
-   uv sync
-   npm install
-   ```
-
-5. `.env`ファイルを作成しSlack API Token、PostgreSQLの認証情報、Yahoo API Tokenなどを記述します。
-
-   `.env.example`をコピーして使うとよいでしょう
-
-   MODEに`discord`を指定すると、DiscordのBotとして動作します。
-
-   MODEに`misskey`を指定すると、自分のいるサーバーからのメンションに限って反応するMisskeyのBotとして動作します。
-
-6. Docker composeで鳩botとPostgreSQLを起動します。
-
-   ```sh
-   export TAG_NAME=$(git symbolic-ref --short HEAD | sed -e "s:/:-:g")
-   docker compose up -d --wait
-   ```
-
-   開発時は代わりに次のコマンドを実行します。
-
-   ```sh
-   export TAG_NAME=$(git symbolic-ref --short HEAD | sed -e "s:/:-:g")
-   docker compose -f docker-compose.yml -f dev.base.docker-compose.yml -f dev.docker-compose.yml build
-   docker compose -f docker-compose.yml -f dev.base.docker-compose.yml -f dev.docker-compose.yml watch
-   ```
-
-7. コードの変更はDocker composeの再起動で適用できます。
-
-   ```sh
-   export TAG_NAME=$(git symbolic-ref --short HEAD | sed -e "s:/:-:g")
-   docker compose restart
-   ```
-
-   開発時は自動的にDockerイメージの再ビルドが行われ反映されます。
-
-#### lintをかける方法
+Docker Composeが使える環境でリポジトリを取得します。
+安定版は`master`、開発版は`develop`です。
+[Dockerfile](Dockerfile)がコミット情報を埋め込むため、ビルドには`.git`を含む作業ツリーを使います。
 
 ```sh
+git clone -b master https://github.com/dev-hato/hato-bot.git
+cd hato-bot
+cp .env.example .env
+```
+
+[.env.example](.env.example)から作った`.env`に、利用するサービスの設定を書き込みます。
+[設定の読み込み](slackbot_settings.py)はモードを選ぶ前に行うため、使わないサービスの項目も空のまま残してください。
+
+- Slackは`MODE`を空にして、[ボットトークンと署名用シークレット](doc/01_Get_Slack_API_Token.md)を設定します。
+- Discordは`MODE=discord`にして、[ボットトークン](doc/03_Get_Discord_Bot_Token.md)を設定します。
+- Misskeyは`MODE=misskey`にして、[ホスト名とアクセストークン](doc/04_Get_Misskey_Access_Token.md)を設定します。
+
+地名や郵便番号の検索には[Yahoo! JAPANのClient ID](doc/05_Get_Yahoo_API_Token.md)、`chat`と`画像生成`には[OpenAIのAPIキー](doc/06_Get_OpenAI_API_Token.md)を用意します。
+`.env`に記入した認証情報は共有しないでください。
+
+## ローカルで起動する
+
+[Compose](docker-compose.yml)はどのモードでもPostgreSQLを起動します。
+ローカルでは`DATABASE_URL`にサンプルの接続先を使えます。
+既定ではホストの3000番と5432番ポートを公開するため、外部から接続できない環境で実行してください。
+
+```sh
+export TAG_NAME=local
+docker compose up --build -d --wait
+docker compose logs -f hato-bot
+```
+
+Slackでは起動後に[イベントの受信先](doc/02_Setting_to_Event_URL.md)を登録します。
+DiscordとMisskeyはボットから接続するため、この登録は不要です。
+動作確認はボットにメンションを付けて`ping`と送り、`PONG`と返ることを確認します。
+
+コードや`.env`の変更を反映するには、もう一度`docker compose up --build -d --wait`を実行します。
+停止するには同じ`TAG_NAME`を設定した状態で`docker compose down`を実行します。
+
+### Slackに投稿せずに確認する
+
+Slackモードで次のコマンドを実行すると、応答をHTTPで受け取れます。
+
+```sh
+curl -H 'Content-Type: application/json' -d '{"message":"ping"}' http://localhost:3000/healthcheck
+```
+
+実際にSlackへ投稿する場合は、投稿先のチャンネルIDとユーザーIDを指定します。
+
+```sh
+uv run post_command.py --channel C0123A4B5C6 --user U012A34BCDE ping
+```
+
+## Fly.ioに初めてデプロイする
+
+[Fly.io](https://fly.io/dashboard/)でアカウントと課金設定を確認し、`fly`コマンドでログインします。
+Docker Composeと[yq](https://github.com/mikefarah/yq)も必要です。
+
+1. [fly.template.toml](fly.template.toml)を`fly.toml`にコピーし、アプリ名とリージョンを設定します。
+2. `.env`を確認します。[デプロイスクリプト](flyio_deploy.sh)は`DATABASE_URL`を除く値をシークレットに登録し、アプリとPostgreSQLを新規作成します。料金を事前に確認してください。
+3. 公開する経路を確認します。Slackのイベント受信に必要なのは`/slack/events`です。[ローカル確認用の経路](run.py)を外部から呼び出せないようにします。
+4. リポジトリのルートで`export TAG_NAME=local`の後に`./flyio_deploy.sh`を実行します。
+
+## 開発と検証
+
+開発用にコード変更を監視するには、通常の起動コマンドの代わりに次を使います。
+
+```sh
+TAG_NAME=local docker compose -f docker-compose.yml -f dev.base.docker-compose.yml -f dev.docker-compose.yml up --build --watch
+```
+
+ローカルでテストとlintを実行するには、初期設定に加えてuv、Node.js、npm、hadolintを用意します。
+
+```sh
+uv sync --dev
+uv tool run pre-commit install
+npm ci
+uv run python -m unittest
 npm run lint
 ```
 
-#### コマンドの実行方法
+Pythonの整形には`uv tool run black .`を使います。
+コマンドの追加時は[振り分け処理](plugins/hato.py)と、`help`が読む[commands.txt](commands.txt)を更新します。
+この文書は[README.template.md](README.template.md)とコマンド一覧から[CIで生成](.github/workflows/update-readme-hato-bot.yml)します。
 
-- 鳩botに対しコマンドを実行したいときは`post_command.py`を使うと便利です。
-
-  ```sh
-  uv run post_command.py --channel {投稿先のチャンネルのchannel id} \
-                                    --user {自分のuser_id} \
-                                    "{hato-botのコマンド}"
-  ```
-
-- または[ngrok](https://ngrok.com/)を使うこともできます。
-
-  ```sh
-  ./ngrok http 3000
-  ```
-
-#### コミットする前に行うこと
-
-開発に必要なパッケージと`pre-commit`のインストールを行います。
-
-```sh
-uv python install
-uv sync --dev
-uv tool run pre-commit install
-```
-
-#### 補足
-
-- コードを整形する場合は`uv tool run black .`を実行します。
+共通のCI設定は[自動でsudden-deathに配布](.github/workflows/pr-copy-ci-hato-bot.yml)します。
+逆に、[整形処理](scripts/pr_format/pr_format/format.sh)はsudden-deathの`master`を参照して`uv.lock`を更新します。
+整形の差分が繰り返し出る場合は、ログの`Updated sudden-death`とロックファイルのコミットを比較してください。
 
 ## 鳩botコマンド一覧
 
-- 鳩botで使用可能なコマンドは次の通りです。
+- 角かっこ内は実際の引数に置き換えます。
 
   ```text
   {commands}
   ```
 
-## バージョンアップによる変更点
+## 関連情報
 
-- バージョンアップによる変更点については[CHANGELOG](./CHANGELOG.md)を参照してください。
-
-## バグ報告や機能の要望について
-
-- バグ報告や機能追加の要望がある場合は[Issues](https://github.com/dev-hato/hato-bot/issues)の
-  `New Issue`から報告をお願いします。
-
-- プルリクエストも大歓迎です。
-
-## クレジット
-
-Botで利用しているサービスのクレジットを記載します。
-
+- [変更履歴](CHANGELOG.md)
+- [バグ報告・機能の要望](https://github.com/dev-hato/hato-bot/issues)
 - [Web Services by Yahoo! JAPAN](https://developer.yahoo.co.jp/sitemap/)
