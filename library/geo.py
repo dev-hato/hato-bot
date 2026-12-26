@@ -48,22 +48,22 @@ def get_yahoo_geo_data(place: str) -> dict[str, str] | None:
 
     for feature in res.json().get("Feature", []):
         coordinates = feature.get("Geometry", {}).get("Coordinates")
-        if coordinates is None:
+        if not isinstance(coordinates, str):
             continue
 
-        res_place = None
-        address = feature.get("Property", {}).get("Address")
-        name = feature.get("Name")
+        # Yahoo!は経度、緯度の順。片方が欠けた候補は使わずに次を調べる。
+        parts = coordinates.split(",")
+        if len(parts) != 2 or not all(part.strip() for part in parts):
+            continue
+        lon, lat = parts
 
-        if is_zip_code and address is not None:
-            res_place = address
-        elif not is_zip_code and name is not None:
-            res_place = name
-        else:
-            return None
-
-        lon, lat = coordinates.split(",", maxsplit=2)
-        return {"place": res_place, "lat": lat, "lon": lon}
+        res_place = (
+            feature.get("Property", {}).get("Address")
+            if is_zip_code
+            else feature.get("Name")
+        )
+        if res_place:
+            return {"place": res_place, "lat": lat, "lon": lon}
 
     return None
 

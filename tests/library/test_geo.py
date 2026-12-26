@@ -1,5 +1,5 @@
 """
-amesh.pyのテスト
+位置情報の検索テスト
 """
 
 import json
@@ -8,7 +8,7 @@ import unittest
 import responses
 
 import slackbot_settings as conf
-from library.geo import get_gsi_geo_data, get_yahoo_geo_data
+from library.geo import get_geo_data, get_gsi_geo_data, get_yahoo_geo_data
 
 
 def set_yahoo_mock(
@@ -86,6 +86,34 @@ class TestGetYahooGeoData(unittest.TestCase):
             }
             set_yahoo_mock(place, mocker, True, content)
             self.assertEqual(get_yahoo_geo_data(place), result)
+
+    def test_skip_incomplete_candidates(self):
+        """最初の候補が不完全でも後続の有効な候補を使う"""
+        content = {
+            "Feature": [
+                {"Geometry": {"Coordinates": "139,35"}},
+                {"Name": "東京", "Geometry": {"Coordinates": "139"}},
+                {"Name": "東京", "Geometry": {"Coordinates": "139,35"}},
+            ]
+        }
+        with responses.RequestsMock() as mocker:
+            set_yahoo_mock("東京", mocker, False, content)
+            self.assertEqual(
+                get_geo_data("東京"), {"place": "東京", "lat": "35", "lon": "139"}
+            )
+
+    def test_incomplete_zip_code_falls_back_to_gsi(self):
+        """郵便番号の座標が欠けていれば国土地理院の検索結果を使う"""
+        place = "380-8512"
+        content = {
+            "Feature": [
+                {"Property": {"Address": "長野市"}, "Geometry": {"Coordinates": "138,"}}
+            ]
+        }
+        with responses.RequestsMock() as mocker:
+            set_yahoo_mock(place, mocker, True, content)
+            set_gsi_mock(place, mocker, [])
+            self.assertIsNone(get_geo_data(place))
 
     def test_invalid_place(self):
         """正しくない地名を指定した場合"""
