@@ -10,12 +10,14 @@ Slack、Discord、Misskeyで使えるボットです。
 
 ## 初期設定
 
+以下は開発版の`develop`で起動・開発する手順です。
+安定版を使う場合は[`master`の手順](https://github.com/dev-hato/hato-bot/blob/master/README.md)を参照してください。
+
 Docker Composeが使える環境でリポジトリを取得します。
-安定版は`master`、開発版は`develop`です。
 [Dockerfile](Dockerfile)がコミット情報を埋め込むため、ビルドには`.git`を含む作業ツリーを使います。
 
 ```sh
-git clone -b master https://github.com/dev-hato/hato-bot.git
+git clone -b develop https://github.com/dev-hato/hato-bot.git
 cd hato-bot
 cp .env.example .env
 ```
@@ -49,18 +51,19 @@ DiscordとMisskeyはボットから接続するため、この登録は不要で
 コードや`.env`の変更を反映するには、もう一度`docker compose up --build -d --wait`を実行します。
 停止するには同じ`TAG_NAME`を設定した状態で`docker compose down`を実行します。
 
-### Slackに投稿せずに確認する
+### Slackモードの動作を確認する
 
-Slackモードで次のコマンドを実行すると、応答をHTTPで受け取れます。
+次のコマンドでは応答をHTTPで受け取れます。Slackには投稿しません。
 
 ```sh
 curl -H 'Content-Type: application/json' -d '{"message":"ping"}' http://localhost:3000/healthcheck
 ```
 
-実際にSlackへ投稿する場合は、投稿先のチャンネルIDとユーザーIDを指定します。
+Slackに投稿する場合は、起動中のコンテナで[投稿スクリプト](post_command.py)を実行します。
+チャンネルIDとユーザーIDは実際の値に置き換えてください。
 
 ```sh
-uv run post_command.py --channel C0123A4B5C6 --user U012A34BCDE ping
+TAG_NAME=local docker compose exec hato-bot uv run post_command.py --channel C0123A4B5C6 --user U012A34BCDE ping
 ```
 
 ## Fly.ioに初めてデプロイする
@@ -71,7 +74,13 @@ Docker Composeと[yq](https://github.com/mikefarah/yq)も必要です。
 1. [fly.template.toml](fly.template.toml)を`fly.toml`にコピーし、アプリ名とリージョンを設定します。
 2. `.env`を確認します。[デプロイスクリプト](flyio_deploy.sh)は`DATABASE_URL`を除く値をシークレットに登録し、アプリとPostgreSQLを新規作成します。料金を事前に確認してください。
 3. 公開する経路を確認します。Slackのイベント受信に必要なのは`/slack/events`です。[ローカル確認用の経路](run.py)を外部から呼び出せないようにします。
-4. リポジトリのルートで`export TAG_NAME=local`の後に`./flyio_deploy.sh`を実行します。
+4. スクリプトは[`docker compose images`](https://docs.docker.com/reference/cli/docker/compose/images/)で作成済みのコンテナからイメージIDを取得します。リポジトリのルートで、ブランチ名をタグにしてコンテナを作成してからデプロイします。
+
+   ```sh
+   export TAG_NAME=develop
+   docker compose create --build hato-bot
+   ./flyio_deploy.sh
+   ```
 
 ## 開発と検証
 
@@ -82,8 +91,10 @@ TAG_NAME=local docker compose -f docker-compose.yml -f dev.base.docker-compose.y
 ```
 
 ローカルでテストとlintを実行するには、初期設定に加えてuv、Node.js、npm、hadolintを用意します。
+uvとPythonのバージョンは[pyproject.toml](pyproject.toml)、Node.jsとnpmのバージョンは[package.json](package.json)で確認できます。
 
 ```sh
+uv python install
 uv sync --dev
 uv tool run pre-commit install
 npm ci
