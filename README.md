@@ -114,13 +114,16 @@ TAG_NAME=local docker compose -f docker-compose.yml -f dev.base.docker-compose.y
 ```sh
 uv python install
 uv sync --dev
-uv tool run pre-commit install
+uv run pre-commit install
 npm ci
 uv run python -m unittest
-npm run lint
+uv run pylint --rcfile .python-lint *.py
+npm run lint:markdown
+npm run lint:text
 ```
 
-Pythonの整形には`uv tool run black .`を使います。
+Pylintはプロジェクトの依存を読み込むため、`uv run`で実行します。Pythonの整形には`uv run black .`を使います。
+SQL、型、Dockerfile、シークレットの検査コマンドは[package.json](package.json)の`scripts`を参照してください。
 コマンドの追加時は[振り分け処理](plugins/hato.py)と、`help`が読む[commands.txt](commands.txt)を更新します。
 この文書は[README.template.md](README.template.md)とコマンド一覧から[CIで生成](.github/workflows/update-readme-hato-bot.yml)します。
 
