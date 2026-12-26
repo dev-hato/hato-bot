@@ -5,4 +5,5 @@
 3. アプリをワークスペースにインストールし、Bot User OAuth Tokenを`.env`の`SLACK_API_TOKEN`に設定します。
 4. 「Basic Information」のSigning Secretを`SLACK_SIGNING_SECRET`に設定します。
 
-[起動手順](../README.md)に戻り、ボットが起動したら[イベントの受信先](02_Setting_to_Event_URL.md)を登録します。
+[起動手順](../README.md)に戻り、ボットを起動します。
+Slackからのメンションを受信する場合は[イベントの受信先](02_Setting_to_Event_URL.md)を登録します。
