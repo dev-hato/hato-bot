@@ -46,24 +46,25 @@ def get_yahoo_geo_data(place: str) -> dict[str, str] | None:
     if res.status_code != 200:
         return None
 
-    for feature in res.json().get("Feature", []):
-        coordinates = feature.get("Geometry", {}).get("Coordinates")
+    for feature in res.json().get("Feature") or []:
+        try:
+            coordinates = feature["Geometry"]["Coordinates"]
+            res_place = (
+                feature["Property"]["Address"] if is_zip_code else feature["Name"]
+            )
+        except KeyError, TypeError:
+            continue
+
+        if not isinstance(res_place, str) or not res_place.strip():
+            continue
         if not isinstance(coordinates, str):
             continue
-
-        # Yahoo!は経度、緯度の順。片方が欠けた候補は使わずに次を調べる。
-        parts = coordinates.split(",")
-        if len(parts) != 2 or not all(part.strip() for part in parts):
+        try:
+            lon, lat = coordinates.split(",")
+            if -180 <= float(lon) <= 180 and -90 <= float(lat) <= 90:
+                return {"place": res_place, "lat": lat, "lon": lon}
+        except ValueError:
             continue
-        lon, lat = parts
-
-        res_place = (
-            feature.get("Property", {}).get("Address")
-            if is_zip_code
-            else feature.get("Name")
-        )
-        if res_place:
-            return {"place": res_place, "lat": lat, "lon": lon}
 
     return None
 

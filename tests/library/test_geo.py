@@ -92,7 +92,10 @@ class TestGetYahooGeoData(unittest.TestCase):
         content = {
             "Feature": [
                 {"Geometry": {"Coordinates": "139,35"}},
+                {"Geometry": None},
+                {"Name": "  ", "Geometry": {"Coordinates": "139,35"}},
                 {"Name": "東京", "Geometry": {"Coordinates": "139"}},
+                {"Name": "東京", "Geometry": {"Coordinates": "null,35"}},
                 {"Name": "東京", "Geometry": {"Coordinates": "139,35"}},
             ]
         }
@@ -107,13 +110,23 @@ class TestGetYahooGeoData(unittest.TestCase):
         place = "380-8512"
         content = {
             "Feature": [
-                {"Property": {"Address": "長野市"}, "Geometry": {"Coordinates": "138,"}}
+                {"Property": None, "Geometry": {"Coordinates": "138,36"}},
+                {
+                    "Property": {"Address": "長野市"},
+                    "Geometry": {"Coordinates": "138,"},
+                },
             ]
         }
         with responses.RequestsMock() as mocker:
             set_yahoo_mock(place, mocker, True, content)
-            set_gsi_mock(place, mocker, [])
-            self.assertIsNone(get_geo_data(place))
+            candidate = {
+                "properties": {"title": place},
+                "geometry": {"coordinates": [138, 36]},
+            }
+            set_gsi_mock(place, mocker, [candidate])
+            self.assertEqual(
+                get_geo_data(place), {"place": place, "lat": "36", "lon": "138"}
+            )
 
     def test_invalid_place(self):
         """正しくない地名を指定した場合"""
