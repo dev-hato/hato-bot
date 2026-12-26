@@ -57,7 +57,7 @@ DiscordとMisskeyでは、ボットへのメンションの後に半角スペー
 ### Slackモードの動作を確認する
 
 [イベントの受信先](doc/02_Setting_to_Event_URL.md)を登録すると、Slackから`/slack/events`にメンションが届きます。
-現在の`develop`では、[新規メンションの処理](run.py)で`DELETE`文に余分な引数を渡しているため、返信前に処理が止まります。
+現在の`develop`では[新規メンションの処理](run.py)が返信前に止まるため、コマンドの動作はHTTP経由で確認します。
 
 次の2つのHTTP経路はイベントの受信先を登録せずに使えます。
 `/healthcheck`では、応答に`PONG`が含まれることを確認します。Slackには投稿しません。
