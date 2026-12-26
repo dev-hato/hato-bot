@@ -10,9 +10,8 @@ Slack、Discord、Misskey向けのボットです。
 
 ## 初期設定
 
-Docker Composeが使える環境でリポジトリを取得します。起動・開発の例は開発版の`develop`を対象としています。
-安定版を取得する場合は、最初の行を`git clone -b master https://github.com/dev-hato/hato-bot.git`に置き換えてください。
-uvを使う手順は`develop`で実行してください。
+次の手順はDocker Composeと開発版の`develop`を使います。
+安定版は`-b master`で取得できますが、uvを使う手順は`develop`専用です。
 [Dockerfile](Dockerfile)がコミット情報を埋め込むため、ビルドには`.git`を含む作業ツリーを使います。
 
 ```sh
@@ -56,12 +55,9 @@ DiscordとMisskeyでは、ボットへのメンションの後に半角スペー
 
 ### Slackモードの動作を確認する
 
-[イベントの受信先](doc/02_Setting_to_Event_URL.md)を登録すると、Slackから`/slack/events`にメンションが届きます。
-現在の`develop`では[新規メンションの処理](run.py)が返信前に止まるため、コマンドの動作はHTTP経由で確認します。
-
-次の2つのHTTP経路はイベントの受信先を登録せずに使えます。
+[Slackのイベント受信先](doc/02_Setting_to_Event_URL.md)を登録する前でも、HTTP経由で動作を確認できます。
 `/healthcheck`では、応答に`PONG`が含まれることを確認します。Slackには投稿しません。
-この経路では入力をHTMLエスケープしてからコマンドを判定するため、`>< hello`も[`chat`として処理](doc/06_Get_OpenAI_API_Token.md)し、OpenAIに送信します。
+入力をHTMLエスケープするため、`>< hello`も[OpenAIに送信されます](doc/06_Get_OpenAI_API_Token.md)。
 
 ```sh
 curl -H 'Content-Type: application/json' -d '{"message":"ping"}' http://localhost:3000/healthcheck
@@ -106,8 +102,8 @@ TAG_NAME=local docker compose -f docker-compose.yml -f dev.base.docker-compose.y
 ローカルでテストとlintを実行するには、初期設定に加えて次の環境を用意します。
 
 - uvとPythonのバージョンは[pyproject.toml](pyproject.toml)に合わせます。
-- Python 3.14では[uv.lock](uv.lock)のNumPy 2.2.6をソースからビルドするため、CとC++のコンパイラが必要です。Debianでは[Dockerfile](Dockerfile)と同様に`build-essential`とOpenCV用のライブラリをインストールします。
-- Node.jsはDockerfileと同じ24系なら`24.15.0`以上を使います。[.npmrc](.npmrc)で`engine-strict=true`を指定しているため、[package-lock.json](package-lock.json)の`ini`が要求するバージョンも満たす必要があります。
+- [uv.lock](uv.lock)のNumPyをソースからビルドする場合はCとC++のコンパイラが必要です。Debianでは[Dockerfile](Dockerfile)と同様に`build-essential`とOpenCV用のライブラリをインストールします。
+- Node.js 24系では`24.15.0`以上を使います。[.npmrc](.npmrc)の`engine-strict`が有効なため、[ロックファイル](package-lock.json)にある`ini`の要件も適用されます。
 - npmは[package.json](package.json)の`packageManager`に合わせます。
 - Dockerfileの検査にはhadolintを使います。
 
