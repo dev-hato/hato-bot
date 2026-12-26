@@ -14,7 +14,7 @@ workflows:
         - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         - 'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442'
-        - 'dev-hato/actions-update-dockle@b3987ccbd9c4e8f6171a82fc8262055da5204234'
+        - 'dev-hato/actions-update-dockle@3aea2546b6c889dde68b5f58842a089eaadcc3b1'
         - 'dev-hato/actions-workflow-metrics@0e05ebe1f031840e40f354e7305ba28b6af63e1a'
         - 'docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e'
         - 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550'
@@ -139,9 +139,9 @@ dependencies:
         repo_id: 515961063
         uses:
             - 'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442'
-    'dev-hato/actions-update-dockle@b3987ccbd9c4e8f6171a82fc8262055da5204234':
-        ref: 'v0.0.153'
-        commit: 'sha1-b3987ccbd9c4e8f6171a82fc8262055da5204234'
+    'dev-hato/actions-update-dockle@3aea2546b6c889dde68b5f58842a089eaadcc3b1':
+        ref: 'v0.0.154'
+        commit: 'sha1-3aea2546b6c889dde68b5f58842a089eaadcc3b1'
         owner_id: 68012105
         repo_id: 517688930
         uses:
