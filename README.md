@@ -61,6 +61,7 @@ DiscordとMisskeyでは、ボットへのメンションの後に半角スペー
 
 次の2つのHTTP経路はイベントの受信先を登録せずに使えます。
 `/healthcheck`では、応答に`PONG`が含まれることを確認します。Slackには投稿しません。
+この経路では入力をHTMLエスケープしてからコマンドを判定するため、`>< hello`も[`chat`として処理](doc/06_Get_OpenAI_API_Token.md)し、OpenAIに送信します。
 
 ```sh
 curl -H 'Content-Type: application/json' -d '{"message":"ping"}' http://localhost:3000/healthcheck
@@ -102,8 +103,13 @@ Docker Composeと[yq](https://github.com/mikefarah/yq)も必要です。
 TAG_NAME=local docker compose -f docker-compose.yml -f dev.base.docker-compose.yml -f dev.docker-compose.yml up --build --watch
 ```
 
-ローカルでテストとlintを実行するには、初期設定に加えてuv、Node.js、npm、hadolintを用意します。
-uvとPythonのバージョンは[pyproject.toml](pyproject.toml)、Node.jsとnpmのバージョンは[package.json](package.json)で確認できます。
+ローカルでテストとlintを実行するには、初期設定に加えて次の環境を用意します。
+
+- uvとPythonのバージョンは[pyproject.toml](pyproject.toml)に合わせます。
+- Python 3.14では[uv.lock](uv.lock)のNumPy 2.2.6をソースからビルドするため、CとC++のコンパイラが必要です。Debianでは[Dockerfile](Dockerfile)と同様に`build-essential`とOpenCV用のライブラリをインストールします。
+- Node.jsはDockerfileと同じ24系なら`24.15.0`以上を使います。[.npmrc](.npmrc)で`engine-strict=true`を指定しているため、[package-lock.json](package-lock.json)の`ini`が要求するバージョンも満たす必要があります。
+- npmは[package.json](package.json)の`packageManager`に合わせます。
+- Dockerfileの検査にはhadolintを使います。
 
 ```sh
 uv python install
