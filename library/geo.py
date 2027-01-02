@@ -46,24 +46,25 @@ def get_yahoo_geo_data(place: str) -> dict[str, str] | None:
     if res.status_code != 200:
         return None
 
-    for feature in res.json().get("Feature", []):
-        coordinates = feature.get("Geometry", {}).get("Coordinates")
-        if coordinates is None:
+    for feature in res.json().get("Feature") or []:
+        try:
+            coordinates = feature["Geometry"]["Coordinates"]
+            res_place = (
+                feature["Property"]["Address"] if is_zip_code else feature["Name"]
+            )
+        except KeyError, TypeError:
             continue
 
-        res_place = None
-        address = feature.get("Property", {}).get("Address")
-        name = feature.get("Name")
-
-        if is_zip_code and address is not None:
-            res_place = address
-        elif not is_zip_code and name is not None:
-            res_place = name
-        else:
-            return None
-
-        lon, lat = coordinates.split(",", maxsplit=2)
-        return {"place": res_place, "lat": lat, "lon": lon}
+        if not isinstance(res_place, str) or not res_place.strip():
+            continue
+        if not isinstance(coordinates, str):
+            continue
+        try:
+            lon, lat = coordinates.split(",")
+            if -180 <= float(lon) <= 180 and -90 <= float(lat) <= 90:
+                return {"place": res_place, "lat": lat, "lon": lon}
+        except ValueError:
+            continue
 
     return None
 
