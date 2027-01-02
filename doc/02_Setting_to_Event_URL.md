@@ -1,17 +1,12 @@
-# Setting to Event URL
+# Slackのイベントを受け取る
 
-1. [Slack API: Applications | Slack](https://api.slack.com/apps)を開きます。
+[Slackの認証情報](01_Get_Slack_API_Token.md)を設定し、ボットを起動してから作業します。
+現在の`develop`で確認できるのはイベントの受信までです。[新規メンションに返信](../run.py)できません。
+[HTTP経由の動作確認](../README.md)にはイベントを登録する必要はありません。
 
-1. 左側にある`Event Subscriptions`をクリックします。
-
-1. `Enable Events`をOnにします。
-
-1. `Request URL`にURLを入力します。この時、次の様にURL末尾に`slack/events`を追加します。
-
-   ```text
-   https://example.com/slack/events
-   ```
-
-1. `Verified`が表示されたら下にある`Subscribe to bot events`をクリックし`app_mention`を追加します。
-
-1. `Save Changes`をクリックします。
+1. [イベント受信処理](../run.py)の`POST /slack/events`に外部からHTTPSで接続できるようにします。
+   [ngrok](https://ngrok.com/)などを使う場合も、ローカル確認用の経路を含むポート全体の公開は避けてください。
+2. [アプリ管理画面](https://api.slack.com/apps)で「Event Subscriptions」を有効にします。
+3. 「Request URL」に`https://example.com/slack/events`のように、公開先のURLとパスを入力します。
+4. 受信先URLの検証結果が「Verified」になったら「Subscribe to bot events」に`app_mention`を追加し、変更を保存します。
+5. 対象のチャンネルにボットを招待します。

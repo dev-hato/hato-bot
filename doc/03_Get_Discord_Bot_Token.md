@@ -1,21 +1,8 @@
-# Discord Bot Tokenを取得する
+# Discordのボットを設定する
 
-1. Discordのアカウントを取得します。
+1. [Discord Developer Portal](https://discord.com/developers/applications)でアプリケーションを作成します。
+2. 「Bot」でトークンを発行し、`.env`の`DISCORD_API_TOKEN`に設定します。
+3. 「OAuth2」のURL生成画面で`bot`を選び、チャンネルの閲覧とメッセージ送信を許可します。画像を送る場合はファイル添付も許可します。
+4. 生成したURLを開いて利用先のサーバーにボットを招待します。
 
-2. [Discord Developer Portal — My Applications](https://discord.com/developers/applications)を開きます。
-
-3. `New Application`をクリックし、Applicationを作成します。
-
-4. 左ペインの`OAuth2`をクリックします。
-
-5. `OAuth2 URL Generator`セクション内の`bot`にチェックを入れます。
-
-6. `BOT PERMISSIONS`セクション内の`Read Messages/View Channels`と、 `Send Messages`にチェックを入れます。
-
-7. `GENERATED URL`セクション内の`Copy`をクリックします。
-
-8. コピーしたURLを開き、DiscordサーバーにBotをインストールします。
-
-9. 左ペインの`Bot`をクリックします。
-
-10. `TOKEN`セクション内の`Reset Token`をクリックし、Bot Tokenを発行します。
+[起動手順に戻る](../README.md)

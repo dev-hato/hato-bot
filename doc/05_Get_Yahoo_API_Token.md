@@ -1,16 +1,11 @@
-# Yahoo API Tokenを取得する
+# Yahoo! JAPANのClient IDを取得する
 
-1. Yahoo! JAPAN IDを取得します。
+`amesh`、`amedas`、`標高`は、地名・住所・郵便番号から[座標を検索](../library/geo.py)するときにClient IDを使います。
+場所を省略すると「東京」を検索します。Yahoo! JAPANで座標が見つからない場合は国土地理院でも検索します。
+[標高の取得](../plugins/hato.py)にはYahoo! JAPANの標高APIを使うため、緯度と経度を直接指定してもClient IDが必要です。
 
-1. [新しいアプリケーションを開発](https://e.developer.yahoo.co.jp/register)
-   で情報を入力します。
-   - アプリケーションの種類は`クライアントサイド`を選択します。
-   - アプリケーション名は好きな名前を入力します。(例： `hato-bot` )
+1. Yahoo! JAPAN IDでログインし、[アプリケーション登録画面](https://e.developer.yahoo.co.jp/register)を開きます。
+2. [ご利用ガイド](https://developer.yahoo.co.jp/start/)に沿ってアプリケーションを登録します。
+3. 発行されたClient IDを`.env`の`YAHOO_API_TOKEN`に設定します。
 
-1. ガイドラインに同意して`確認`ボタンをクリックします。
-
-1. 発行されたClientIDをメモします。
-
-詳細は
-[ご利用ガイド - Yahoo!デベロッパーネットワーク](https://developer.yahoo.co.jp/start/)
-を参照してください。
+[起動手順に戻る](../README.md)
