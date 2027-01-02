@@ -24,7 +24,7 @@ workflows:
     '.github/workflows/format-json-yml.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
-        - 'dev-hato/actions-format-json-yml@c8cc0d9e337179e15ef03510ed8f192e55a3a9c8'
+        - 'dev-hato/actions-format-json-yml@2d621da7ade5908d554657c26425ce4ddc99e327'
     '.github/workflows/ghalint.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
@@ -132,9 +132,9 @@ dependencies:
         repo_id: 350720117
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
-    'dev-hato/actions-format-json-yml@c8cc0d9e337179e15ef03510ed8f192e55a3a9c8':
-        ref: 'v0.0.114'
-        commit: 'sha1-c8cc0d9e337179e15ef03510ed8f192e55a3a9c8'
+    'dev-hato/actions-format-json-yml@2d621da7ade5908d554657c26425ce4ddc99e327':
+        ref: 'v0.0.115'
+        commit: 'sha1-2d621da7ade5908d554657c26425ce4ddc99e327'
         owner_id: 68012105
         repo_id: 515961063
         uses:
