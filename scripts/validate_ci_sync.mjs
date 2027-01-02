@@ -26,7 +26,9 @@ export function validateRegularFile(
   for (const [index, part] of parts.entries()) {
     currentPath = join(currentPath, part);
     const metadata = lstatSync(currentPath, { throwIfNoEntry: !optional });
-    if (!metadata) return;
+    if (!metadata) {
+      return;
+    }
     if (metadata.isSymbolicLink()) {
       throw new Error(`CI sync files must not use symlinks: ${relativePath}`);
     }
