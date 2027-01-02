@@ -312,7 +312,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
-      - uses: dev-hato/actions-update-dockle@3aea2546b6c889dde68b5f58842a089eaadcc3b1 # v0.0.154
+      - uses: dev-hato/actions-update-dockle@4e77b9967c38c6848878ed1179a1475d8ae67409 # v0.0.155
         with:
           github-token: ${{ steps.generate_token.outputs.token || github.token }}
   dockle:
