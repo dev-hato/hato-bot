@@ -23,7 +23,7 @@ jobs:
           permission-organization-projects: write
           permission-pull-requests: read
           permission-issues: read
-      - uses: dev-hato/actions-add-to-projects@3f6870416d1ebf4eae418af990a83780bdd45f1f # v1.0.15
+      - uses: dev-hato/actions-add-to-projects@ec9702b168dd0b989f83add4f21cbe659012b87e # v1.0.16
         with:
           github-token: ${{steps.generate_token.outputs.token}}
           project-url: https://github.com/orgs/dev-hato/projects/1
