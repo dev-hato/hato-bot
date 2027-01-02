@@ -71,7 +71,7 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
-        - 'dev-hato/actions-update-gitleaks@b60b6389da2fcc6ee592475c592fd62758c9ecfd'
+        - 'dev-hato/actions-update-gitleaks@329383b346cb38b644147f698ad8d7467c0f6dbf'
         - 'flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd'
     '.github/workflows/update-actions-lock.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -147,9 +147,9 @@ dependencies:
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
             - 'dev-hato/actions-diff-pr-management@b957ca856b3a29dd65b6cd3c932be45ad297f442'
-    'dev-hato/actions-update-gitleaks@b60b6389da2fcc6ee592475c592fd62758c9ecfd':
-        ref: 'v0.0.118'
-        commit: 'sha1-b60b6389da2fcc6ee592475c592fd62758c9ecfd'
+    'dev-hato/actions-update-gitleaks@329383b346cb38b644147f698ad8d7467c0f6dbf':
+        ref: 'v0.0.119'
+        commit: 'sha1-329383b346cb38b644147f698ad8d7467c0f6dbf'
         owner_id: 68012105
         repo_id: 512097687
         uses:
